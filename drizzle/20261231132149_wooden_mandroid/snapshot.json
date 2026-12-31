@@ -1,0 +1,172 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "23ed2bd9-7afc-4ee0-b4e9-f62c5b81514b",
+  "prevIds": [
+    "b30bdba2-8d53-4c58-ab19-8440e8e05074"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "cafes",
+        "socials"
+      ],
+      "writes": [
+        "s|col|public.cafes.socials",
+        "n|col|public.cafes.socials",
+        "e|col|public.cafes.socials"
+      ],
+      "reads": [
+        "n|tbl|public.cafes",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "cafes",
+        "phone"
+      ],
+      "writes": [
+        "s|colprop|public.cafes.phone.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.cafes",
+        "n|sch|public",
+        "n|col|public.cafes.phone"
+      ],
+      "sqlHash": "6ee644f65951df74"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "cafes",
+        "province"
+      ],
+      "writes": [
+        "s|colprop|public.cafes.province.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.cafes",
+        "n|sch|public",
+        "n|col|public.cafes.province"
+      ],
+      "sqlHash": "41376df38dbd8108"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "cafes",
+        "district"
+      ],
+      "writes": [
+        "s|colprop|public.cafes.district.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.cafes",
+        "n|sch|public",
+        "n|col|public.cafes.district"
+      ],
+      "sqlHash": "34a570d054e03113"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "cafes",
+        "city"
+      ],
+      "writes": [
+        "s|colprop|public.cafes.city.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.cafes",
+        "n|sch|public",
+        "n|col|public.cafes.city"
+      ],
+      "sqlHash": "bb0dd1775a517b33"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "cafes",
+        "address"
+      ],
+      "writes": [
+        "s|colprop|public.cafes.address.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.cafes",
+        "n|sch|public",
+        "n|col|public.cafes.address"
+      ],
+      "sqlHash": "d31f9d277c8fd33b"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "cafes",
+        "name": "socials",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"cafes\",\"phone\"]",
+      "set": {
+        "notNull": false
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"cafes\",\"province\"]",
+      "set": {
+        "notNull": false
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"cafes\",\"district\"]",
+      "set": {
+        "notNull": false
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"cafes\",\"city\"]",
+      "set": {
+        "notNull": false
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"cafes\",\"address\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+export type Product = {
+  id: string;
+  userId: string;
+  categoryId: string | null;
+  categoryName: string | null;
+  name: string;
+  slug: string;
+  description: string | null;
+  image: string;
+  highlightText: string | null;
+  emoji: string | null;
+  badgeText: string | null;
+  badgeColor: string | null;
+  regularPrice: string;
+  discountPrice: string | null;
+  isFeatured: boolean;
+  isTodaySpecial: boolean;
+  isActive: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+};

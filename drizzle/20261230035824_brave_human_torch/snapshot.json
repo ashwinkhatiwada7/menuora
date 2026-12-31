@@ -1,0 +1,60 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "01dd2a26-a900-4a2b-989b-e397a957361c",
+  "prevIds": [
+    "1b9c726f-62bf-479c-941f-c2fa8d8c19c7"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "cafes",
+        "email"
+      ],
+      "writes": [
+        "s|col|public.cafes.email",
+        "n|col|public.cafes.email",
+        "e|col|public.cafes.email"
+      ],
+      "reads": [
+        "n|tbl|public.cafes",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "cafes",
+        "staff_count"
+      ],
+      "writes": [
+        "s|colprop|public.cafes.staff_count.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.cafes",
+        "n|sch|public",
+        "n|col|public.cafes.staff_count"
+      ],
+      "sqlHash": "5237301e35e90b73"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"cafes\",\"email\"]"
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"cafes\",\"staff_count\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

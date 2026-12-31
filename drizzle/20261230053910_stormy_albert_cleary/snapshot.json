@@ -1,0 +1,35 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "b30bdba2-8d53-4c58-ab19-8440e8e05074",
+  "prevIds": [
+    "01dd2a26-a900-4a2b-989b-e397a957361c"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "cafes",
+        "is_active"
+      ],
+      "writes": [
+        "s|col|public.cafes.is_active",
+        "n|col|public.cafes.is_active",
+        "e|col|public.cafes.is_active"
+      ],
+      "reads": [
+        "n|tbl|public.cafes",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"cafes\",\"is_active\"]"
+    }
+  ]
+}

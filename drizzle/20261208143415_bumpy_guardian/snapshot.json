@@ -1,0 +1,38 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "1b9c726f-62bf-479c-941f-c2fa8d8c19c7",
+  "prevIds": [
+    "4c6c9c76-0867-48df-a664-2c8ce78b1b04"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "products",
+        "discount_price"
+      ],
+      "writes": [
+        "s|colprop|public.products.discount_price.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.products",
+        "n|sch|public",
+        "n|col|public.products.discount_price"
+      ],
+      "sqlHash": "2f4578f52ae49d82"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"products\",\"discount_price\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

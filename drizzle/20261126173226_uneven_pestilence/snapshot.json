@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "dfd2a00e-53b4-4cf2-851b-70dde5dbc833",
+  "prevIds": [
+    "89f2ef69-cac4-4a80-8234-bfe59e8d3056"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "user",
+        "onboarding_completed"
+      ],
+      "writes": [
+        "s|col|public.user.onboarding_completed",
+        "n|col|public.user.onboarding_completed",
+        "e|col|public.user.onboarding_completed"
+      ],
+      "reads": [
+        "n|tbl|public.user",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user",
+        "name": "onboarding_completed",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

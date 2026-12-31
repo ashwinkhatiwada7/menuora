@@ -1,0 +1,13 @@
+____ patch concept_____
+Copy → DB update → delete old:
+Start:     DB points to old.jpg | uploads/old.jpg exists
+Step A:    copy tmp/new.jpg → uploads/new.jpg           ✅
+Step B:    DB update FAILS (409)
+Catch:     DELETE uploads/new.jpg (rollback the copy)   ✅
+Result:    DB still says "old.jpg" AND uploads/old.jpg still exists ✅ NOTHING BROKEN
+And if Step B succeeds:
+Step A:    copy tmp/new.jpg → uploads/new.jpg           ✅
+Step B:    DB update succeeds → DB now says "new.jpg"   ✅
+Step C:    DELETE uploads/old.jpg                       ✅ (safe — nobody uses it anymore)
+Result:    DB points to new.jpg, uploads/new.jpg exists, old file cleaned up ✅
+Golden rule: never delete the old file until the DB already points to the new one. A leftover old file is a tiny annoyance; a DB pointing to a deleted file is a broken product.

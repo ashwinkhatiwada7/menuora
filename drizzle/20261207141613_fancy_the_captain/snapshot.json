@@ -1,0 +1,317 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "4c6c9c76-0867-48df-a664-2c8ce78b1b04",
+  "prevIds": [
+    "0ba0e7e8-4b6e-4471-9f4a-94ddd012efa4"
+  ],
+  "footprints": [
+    {
+      "statementType": "drop_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "product_variants"
+      ],
+      "writes": [
+        "s|tbl|public.product_variants",
+        "n|tbl|public.product_variants",
+        "e|tbl|public.product_variants",
+        "n|rel|public.product_variants",
+        "n|type|public.product_variants"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "rename_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "products",
+        "discounted_price"
+      ],
+      "writes": [
+        "s|col|public.products.discounted_price",
+        "n|col|public.products.discounted_price",
+        "s|col|public.products.discount_price",
+        "n|col|public.products.discount_price"
+      ],
+      "reads": [
+        "n|tbl|public.products",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "products"
+      ],
+      "writes": [
+        "s|ck|public.products.products_pricing_check",
+        "n|ck|public.products.products_pricing_check",
+        "e|ck|public.products.products_pricing_check",
+        "n|con|public.products.products_pricing_check"
+      ],
+      "reads": [
+        "n|tbl|public.products",
+        "n|sch|public",
+        "e|col|public.products.has_variants",
+        "e|col|public.products.regular_price"
+      ]
+    },
+    {
+      "statementType": "drop_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "products"
+      ],
+      "writes": [
+        "s|ck|public.products.products_today_special_dates_check",
+        "n|ck|public.products.products_today_special_dates_check",
+        "e|ck|public.products.products_today_special_dates_check",
+        "n|con|public.products.products_today_special_dates_check"
+      ],
+      "reads": [
+        "n|tbl|public.products",
+        "n|sch|public",
+        "e|col|public.products.today_special_ends_at",
+        "e|col|public.products.today_special_starts_at"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "products",
+        "has_variants"
+      ],
+      "writes": [
+        "s|col|public.products.has_variants",
+        "n|col|public.products.has_variants",
+        "e|col|public.products.has_variants"
+      ],
+      "reads": [
+        "n|tbl|public.products",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "products",
+        "today_special_message"
+      ],
+      "writes": [
+        "s|col|public.products.today_special_message",
+        "n|col|public.products.today_special_message",
+        "e|col|public.products.today_special_message"
+      ],
+      "reads": [
+        "n|tbl|public.products",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "products",
+        "today_special_starts_at"
+      ],
+      "writes": [
+        "s|col|public.products.today_special_starts_at",
+        "n|col|public.products.today_special_starts_at",
+        "e|col|public.products.today_special_starts_at"
+      ],
+      "reads": [
+        "n|tbl|public.products",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "drop_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "products",
+        "today_special_ends_at"
+      ],
+      "writes": [
+        "s|col|public.products.today_special_ends_at",
+        "n|col|public.products.today_special_ends_at",
+        "e|col|public.products.today_special_ends_at"
+      ],
+      "reads": [
+        "n|tbl|public.products",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "products",
+        "regular_price"
+      ],
+      "writes": [
+        "s|colprop|public.products.regular_price.notNull",
+        "s|colprop|public.products.regular_price.type",
+        "s|colprop|public.products.regular_price.default"
+      ],
+      "reads": [
+        "n|tbl|public.products",
+        "n|sch|public",
+        "n|col|public.products.regular_price"
+      ],
+      "sqlHash": "d549138d688ad16b"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "products",
+        "discount_price"
+      ],
+      "writes": [
+        "s|colprop|public.products.discount_price.notNull",
+        "s|colprop|public.products.discount_price.type",
+        "s|colprop|public.products.discount_price.default"
+      ],
+      "reads": [
+        "n|tbl|public.products",
+        "n|sch|public",
+        "n|col|public.products.discount_price"
+      ],
+      "sqlHash": "9094f64c25c15a72"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "rename",
+      "key": "columns\u0000[\"public\",\"products\",\"discounted_price\"]",
+      "set": {
+        "name": "discount_price"
+      }
+    },
+    {
+      "op": "drop",
+      "key": "tables\u0000[\"public\",\"product_variants\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"products\",\"has_variants\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"products\",\"today_special_message\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"products\",\"today_special_starts_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"products\",\"today_special_ends_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"product_variants\",\"id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"product_variants\",\"user_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"product_variants\",\"product_id\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"product_variants\",\"name\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"product_variants\",\"regular_price\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"product_variants\",\"discounted_price\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"product_variants\",\"is_active\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"product_variants\",\"created_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "columns\u0000[\"public\",\"product_variants\",\"updated_at\"]"
+    },
+    {
+      "op": "drop",
+      "key": "indexes\u0000[\"public\",\"variants_product_idx\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"product_variants\",\"product_variants_user_id_user_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"product_variants\",\"product_variants_product_id_products_id_fkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "fks\u0000[\"public\",\"product_variants\",\"variants_product_user_fk\"]"
+    },
+    {
+      "op": "drop",
+      "key": "pks\u0000[\"public\",\"product_variants\",\"product_variants_pkey\"]"
+    },
+    {
+      "op": "drop",
+      "key": "uniques\u0000[\"public\",\"product_variants\",\"variants_product_name_unique\"]"
+    },
+    {
+      "op": "drop",
+      "key": "checks\u0000[\"public\",\"products\",\"products_pricing_check\"]"
+    },
+    {
+      "op": "drop",
+      "key": "checks\u0000[\"public\",\"products\",\"products_today_special_dates_check\"]"
+    },
+    {
+      "op": "drop",
+      "key": "checks\u0000[\"public\",\"product_variants\",\"variants_price_check\"]"
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"products\",\"regular_price\"]",
+      "set": {
+        "type": "numeric(10,2)",
+        "notNull": true
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"products\",\"discount_price\"]",
+      "set": {
+        "type": "numeric(10,2)",
+        "notNull": true
+      }
+    }
+  ]
+}
